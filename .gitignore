@@ -1,0 +1,23 @@
+# Dependencies (workspace root + hoisted)
+node_modules
+
+# Logs
+*.log
+pnpm-debug.log*
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Env (override per app if you keep examples in repo)
+.env
+.env.local
+.env.*.local

@@ -1,0 +1,20 @@
+{
+  "name": "code-connect",
+  "private": true,
+  "scripts": {
+    "web": "pnpm -F web run",
+    "api": "pnpm -F api run",
+    "dev:web": "pnpm -F web dev",
+    "dev:api": "pnpm -F api start:dev",
+    "build:web": "pnpm -F web build",
+    "build:api": "pnpm -F api build",
+    "lint:web": "pnpm -F web lint",
+    "lint:api": "pnpm -F api lint",
+    "preview:web": "pnpm -F web preview",
+    "test:api": "pnpm -F api test"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=18"
+  }
+}
