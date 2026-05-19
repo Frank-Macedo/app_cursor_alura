@@ -11,15 +11,21 @@ export type SocialProviderItem = {
 
 export type SocialProvidersGroupProps = {
   providers: SocialProviderItem[]
+  dividerLabel?: string
 }
 
-export function SocialProvidersGroup({ providers }: SocialProvidersGroupProps) {
+export function SocialProvidersGroup({
+  providers,
+  dividerLabel = 'ou entre com',
+}: SocialProvidersGroupProps) {
   return (
     <div>
-      <DividerWithText>ou entre com</DividerWithText>
-      <ul className="mt-2 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2" role="list">
+      <DividerWithText>{dividerLabel}</DividerWithText>
+      <ul
+        className="mt-2 flex list-none flex-row flex-wrap items-start justify-center gap-4 p-0 sm:gap-6"
+      >
         {providers.map((p) => (
-          <li key={p.id} role="listitem" className="m-0">
+          <li key={p.id} className="m-0">
             <SocialProviderButton
               provider={p.provider}
               label={p.label}

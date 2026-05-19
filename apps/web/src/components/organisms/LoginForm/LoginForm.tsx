@@ -40,7 +40,7 @@ export function LoginForm({ onSubmit, error, loading }: LoginFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {displayError ? (
-        <p className="text-sm text-red-400" role="alert">
+        <p className="text-sm text-danger" role="alert">
           {displayError}
         </p>
       ) : null}

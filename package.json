@@ -4,6 +4,7 @@
   "scripts": {
     "web": "pnpm -F web run",
     "api": "pnpm -F api run",
+    "dev": "pnpm -r --parallel --stream dev",
     "dev:web": "pnpm -F web dev",
     "dev:api": "pnpm -F api start:dev",
     "build:web": "pnpm -F web build",

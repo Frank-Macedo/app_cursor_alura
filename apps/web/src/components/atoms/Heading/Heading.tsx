@@ -6,7 +6,7 @@ export type HeadingProps = {
 } & Omit<HTMLAttributes<HTMLHeadingElement>, 'children'>
 
 const sizes: Record<1 | 2, string> = {
-  1: 'text-2xl font-semibold tracking-tight text-text sm:text-3xl',
+  1: 'text-3xl font-semibold tracking-tight text-text',
   2: 'text-xl font-semibold text-text',
 }
 

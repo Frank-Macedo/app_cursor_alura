@@ -1,0 +1,25 @@
+---
+description: Front web — atomic design, Tailwind, testes por componente
+globs: apps/web/**
+alwaysApply: false
+---
+
+# Frontend (`apps/web`)
+
+## Atomic Design
+
+- Organizar UI por camadas: **atoms** → **molecules** → **organisms**; **templates** e **pages** (ou rotas) no nível de composição. Caminho sugerido: `src/components/{atoms,molecules,organisms}/` e `src/pages/` ou `src/templates/` consoante a app.
+- **Atoms**: um conceito de UI mínimo (botão, input, label). **Molecules**: combinação simples. **Organisms**: blocos reutilizáveis (header, form secções). **Pages/templates**: ecrãs e layouts.
+- Evitar ficheiro “faz-tudo” em `src/`: reutilizar camadas inferiores; compor em cima.
+- Dados e *fetch* idealmente fora de atoms; passar *props* explícitas e tipadas.
+
+## Tailwind CSS
+
+- Estilos com **Tailwind** (utility-first); manter alinhado ao `tailwind.config` do projeto. Preferir classes utilitárias a CSS solto; quando precisar de CSS, justificar (ex. animação complexa) e manter ficheiro junto do componente ou token no tema.
+- Não combinar padrão arbitrário: seguir `design tokens` (cores, espaçamentos, `breakpoints` no config). Evitar valores mágicos repetidos; extrair com `@apply` no tema **só** quando reduzir duplicação real.
+
+## Testes (obrigatório por componente)
+
+- Cada **componente** novo ou alterado de forma significativa deve ter **pelo menos um teste** que cubra o **uso essencial** (render, interação principal, props críticos ou estado visível). Ferramenta alinhada ao Vite: **Vitest** + **React Testing Library** (ou stack já definida no `package.json` do `web` — ao adicionar a stack, manter co-localização: `ComponentName.test.tsx` ou `__tests__/` adjacente).
+- Testar o comportamento do ponto de vista do utilizador; `expect` de texto/roles/estado acessível, não detalhe de implementação.
+- Não fazer *merge* de código que deixe componente sem teste de uso essencial sem acordo explícito (dívida documentada no PR).

@@ -1,0 +1,37 @@
+---
+description: API Nest — aderência a princípios REST
+globs: apps/api/**
+alwaysApply: false
+---
+
+# Backend (`apps/api`) — API REST
+
+## Recursos e URLs
+
+- **Recursos** como **substantivos no plural** (ex. `/users`, `/posts`), identificador no path: `/users/:id`. Evitar verbos no URL (usar **método HTTP** e corpo/ query).
+- **Hierarquias** claras: `/users/:id/posts` para pertença; query para **filtrar, ordenar, paginar** (`?status=active&page=2`), não para disfarçar ações.
+- Uma ação remota fora de CRUD clássico pode ser **sub-recurso** (ex. `POST /users/:id/verifications`) em vez de RPC genérico; se inevitável, documentar o motivo.
+
+## Métodos e idempotência
+
+- **GET**: leitura, sem efeitos colaterais; idempotente. **POST**: criar recurso (ou ação rara documentada). **PUT**: substituição total do recurso. **PATCH**: atualização parcial. **DELETE**: remover. **Não** usar GET para mutações.
+- Respostas **idempotentes** quando o método o exigir; **HEAD**/ **OPTIONS** quando fizer sentido (ex. CORS, metadados).
+
+## Respostas HTTP e erros
+
+- **Códigos** adequados: `201` e `Location` em criação; `204` em sucesso sem corpo; `400` validação; `404` inexistente; `409` conflito; `412/428` se aplicável; `500` só para erro interno inesperado. Erros de domínio com corpo coerente (ex. `{ message, code }` em JSON).
+- **Não** abusar de `200` com erro no corpo; sinalar falha com status HTTP correto.
+
+## Contrato e corpo
+
+- **Content-Type** `application/json` para corpo. Pedidos/respostas com **DTOs** (Validação, class-validator ou equivalente) e tipagem explícita. Evitar vazar entidades de persistência cruas; usar transformação/serialização (ex. class-transformer) quando necessário.
+- **versionamento** (ex. prefixo `v1` no path ou header) se a API tiver múltiplas versões em coexistência.
+
+## Servidor (Nest)
+
+- `Controllers` com rotas e métodos alinhados ao acima; serviço com lógica de negócio; módulos coesos. Nomes de ficheiro e módulo refletem o **recurso** (ex. `users.controller`, `UserModule`).
+- Testes: unitários e e2e (supertest) para fluxos e status HTTP importantes, conforme padrão já usado no projeto.
+
+## Estado e segurança
+
+- API **stateless** entre pedidos: autenticação por token em header, não sessão de servidor, salvo padrão explícito do produto. **CORS** e cabeçalhos explícitos para o *front* permitido.

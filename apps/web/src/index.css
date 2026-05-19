@@ -1,14 +1,28 @@
 @import 'tailwindcss';
 
+/*
+ * Paleta Code Connect (referência Figma)
+ * Offwhite #E1E1E1 · Cinza escuro #171D1F · Cinza médio #888888 · Grafite #00090E
+ * Verde destaque #81FE88 · Verde petróleo #132E35 (texto em botão primário)
+ */
 @theme {
-  --color-bg: #0a0b0d;
-  --color-surface: #16181c;
-  --color-input: #4a4d53;
-  --color-border: #2a2c30;
-  --color-text: #e7e8ea;
-  --color-text-muted: #9aa0a6;
-  --color-accent: #7af08a;
+  --color-bg: #0a0e11;
+  --color-surface: #171d1f;
+  --color-input: #888888;
+  --color-input-text: #171d1f;
+  --color-border: #2f3539;
+  --color-text: #e1e1e1;
+  --color-text-muted: #888888;
+  --color-accent: #81fe88;
   --color-accent-hover: #6be07c;
+  --color-on-accent: #132e35;
+  --color-grafite: #00090e;
+
+  --color-danger: #f87171;
+  --color-danger-bright: #ef4444;
+
+  --min-height-auth-shell: 32rem;
+  --min-height-auth-shell-sm: 36rem;
 }
 
 @layer base {

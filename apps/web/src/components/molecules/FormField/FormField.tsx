@@ -12,9 +12,9 @@ export function FormField({ id, label, error, inputProps }: FormFieldProps) {
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
-      <Input id={id} className={error ? 'border-red-500' : undefined} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} {...inputProps} />
+      <Input id={id} className={error ? 'border-danger-bright' : undefined} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} {...inputProps} />
       {error ? (
-        <p id={`${id}-err`} className="text-xs text-red-400" role="alert">
+        <p id={`${id}-err`} className="text-xs text-danger" role="alert">
           {error}
         </p>
       ) : null}

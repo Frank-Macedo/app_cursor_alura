@@ -25,4 +25,13 @@ describe('RememberForgot', () => {
     const link = screen.getByRole('link', { name: /esqueci a senha/i })
     expect(link).toHaveAttribute('href', '/forgot')
   })
+
+  it('hides forgot link when hideForgot is true', () => {
+    render(
+      <MemoryRouter>
+        <RememberForgot remember={false} onRememberChange={() => {}} hideForgot />
+      </MemoryRouter>,
+    )
+    expect(screen.queryByRole('link', { name: /esqueci a senha/i })).toBeNull()
+  })
 })

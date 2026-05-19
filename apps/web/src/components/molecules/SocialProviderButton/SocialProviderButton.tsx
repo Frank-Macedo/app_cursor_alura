@@ -4,7 +4,7 @@ import { SocialIcon, type SocialProvider } from '../../atoms/SocialIcon/SocialIc
 export type SocialProviderButtonProps = {
   provider: SocialProvider
   label: string
-  /** Se a imagem do ícone já exibe o nome (ex. google.png com “Gmail”) */
+  /** Oculta o rótulo visual quando o botão já tem nome acessível via aria-label */
   hideLabel?: boolean
 } & ButtonHTMLAttributes<HTMLButtonElement>
 
@@ -25,7 +25,7 @@ export function SocialProviderButton({
     <button
       type={type}
       aria-label={accessibleName}
-      className={`flex w-full flex-col items-center justify-center gap-1 rounded-lg border border-border bg-surface px-4 py-3 text-xs text-text transition hover:border-accent/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`.trim()}
+      className={`inline-flex shrink-0 flex-col items-center justify-center gap-1 rounded-md px-2 py-2 text-xs text-text transition hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`.trim()}
       {...rest}
     >
       <span className="inline-flex text-text" aria-hidden>

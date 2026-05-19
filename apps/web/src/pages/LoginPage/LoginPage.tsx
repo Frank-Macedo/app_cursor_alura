@@ -45,7 +45,7 @@ export function LoginPage() {
           <Heading level={1} className="mb-1">
             Login
           </Heading>
-          <Text className="mb-6" variant="muted">
+          <Text className="mb-6 text-xl leading-snug" variant="muted">
             Boas-vindas! Faça seu login.
           </Text>
           <LoginForm

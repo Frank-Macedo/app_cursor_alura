@@ -1,0 +1,22 @@
+---
+description: Monorepo code-connect, pnpm, git e ponte para regras web/API
+alwaysApply: true
+---
+
+# Monorepo `code-connect`
+
+- **Ferramenta**: pnpm workspaces; preferir a **raiz** com `pnpm` ou os scripts em `package.json` da raiz.
+- **Apps**: `apps/web` (React, Vite, TypeScript) e `apps/api` (NestJS, TypeScript, Jest). Regras de UI, API e testes estão em ficheiros `.mdc` com `globs` nesta pasta.
+- **Não** introduzir repositórios git internos em `apps/*`; respeitar `.gitignore` da raiz e de cada app.
+- **Mudanças mínimas**: alterar só o necessário; seguir o estilo existente; não refatorar ficheiros não relacionados.
+- **Build do `web`**: manter `tsc -b` e `vite build` se alterar scripts de `web`.
+
+**Dependências**: `pnpm -F web add <pkg>` ou `pnpm -F api add <pkg>` a partir da raiz.
+
+## Git — Conventional Commits
+
+- Formato: **`<type>(<scope>): <descrição curta no imperativo>`**; corpo/rodapé opcionais (refs., `BREAKING CHANGE:` se aplicável). Referência: [Conventional Commits](https://www.conventionalcommits.org/).
+- **Types** comuns: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `ci`, `perf`.
+- **Scope** sugerido: `web`, `api`, ou módulo lógico (ex.: `auth`, `ui`).
+- Exemplos: `feat(web): adiciona componente de login` · `fix(api): corrige status no DELETE /items` · `chore: sincroniza lockfile`.
+- Preferir um assunto lógico por commit; evitar juntar mudanças grandes e não relacionadas no mesmo commit.

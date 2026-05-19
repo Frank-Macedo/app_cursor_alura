@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
-import githubSrc from '../../../assets/github.svg'
-import googleSrc from '../../../assets/google.png'
+import githubSrc from '../../../assets/social-github.svg'
+import googleSrc from '../../../assets/social-google.svg'
 
 export type SocialProvider = 'github' | 'gmail'
 
@@ -8,14 +8,15 @@ export type SocialIconProps = {
   provider: SocialProvider
 } & Omit<ComponentProps<'img'>, 'src' | 'alt' | 'width' | 'height'>
 
+/** Ícones próximos ao Figma; dimensões na escala padrão (size-8 / size-7). */
 const byProvider: Record<SocialProvider, { src: string; className: string }> = {
   github: {
     src: githubSrc,
-    className: 'h-5 w-5 object-contain',
+    className: 'size-8 shrink-0 object-contain',
   },
   gmail: {
     src: googleSrc,
-    className: 'h-9 w-auto max-w-[4.5rem] object-contain',
+    className: 'size-7 shrink-0 object-contain',
   },
 }
 

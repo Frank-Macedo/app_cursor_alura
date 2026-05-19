@@ -7,6 +7,8 @@ export type RememberForgotProps = {
   onRememberChange: (value: boolean) => void
   forgotTo?: string
   forgotLabel?: string
+  /** When true, hides the “Esqueci a senha” link (e.g. cadastro). */
+  hideForgot?: boolean
 }
 
 export function RememberForgot({
@@ -14,10 +16,13 @@ export function RememberForgot({
   onRememberChange,
   forgotTo = '/forgot',
   forgotLabel = 'Esqueci a senha',
+  hideForgot = false,
 }: RememberForgotProps) {
   const id = useId()
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+    <div
+      className={`flex flex-wrap items-center gap-2 text-sm ${hideForgot ? 'justify-start' : 'justify-between'}`}
+    >
       <div className="flex items-center gap-2 text-text">
         <Checkbox
           id={id}
@@ -28,7 +33,7 @@ export function RememberForgot({
           Lembrar-me
         </label>
       </div>
-      <TextLink to={forgotTo}>{forgotLabel}</TextLink>
+      {hideForgot ? null : <TextLink to={forgotTo}>{forgotLabel}</TextLink>}
     </div>
   )
 }
